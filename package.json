@@ -1,0 +1,23 @@
+{
+  "name": "cse134b-hw6",
+  "version": "1.0.0",
+  "description": "## Run Static Site Generation",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/khoanotknowcode/cse134b-hw6.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/khoanotknowcode/cse134b-hw6/issues"
+  },
+  "homepage": "https://github.com/khoanotknowcode/cse134b-hw6#readme",
+  "dependencies": {
+    "@11ty/eleventy": "^3.1.8"
+  }
+}

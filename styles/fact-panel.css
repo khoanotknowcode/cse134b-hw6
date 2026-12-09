@@ -1,0 +1,49 @@
+fact-panel:defined {
+    display: flex;
+    flex-direction: column;
+    width: min(30rem, 100%);
+    background-color: var(--panel-background, white);
+
+    #fact-header {
+        text-align: center;
+        margin-bottom: var(--space-lg);
+    }
+
+    #fact-content {
+        font-size: var(--font-size-x-md);
+        margin: var(--space-x-sm) 0;
+        text-align: center;
+    }
+
+    #fact-source,
+    #fact-status {
+        font-size: var(--font-size-sm-md);
+        opacity: 0.75;
+    }
+
+    #fact-source {
+        text-align: center;
+    }
+
+    #fact-status {
+        font-size: var(--font-size-sm-md);
+        opacity: 0.75;
+        margin: var(--space-sm) auto 0 auto;
+    }
+
+    #fact-button {
+        display: block;
+        margin: var(--space-lg) auto 0 auto;
+        padding: var(--space-sm) var(--space-md);
+        font: inherit;
+        color: black;
+        border: none;
+        border-radius: var(--border-radius-md);
+        background-color: var(--panel-accent, skyblue);
+        cursor: pointer;
+    }
+
+    #fact-button:disabled {
+        opacity: 0.8;
+    }
+}

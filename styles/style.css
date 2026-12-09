@@ -1,0 +1,152 @@
+/* Global Reset */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+/* Root Variables */
+:root {
+    --main-bg-color: white;
+    --main-text-color: black;
+    --main-accent-color: skyblue; /* links, button, :hover */
+    --font-main: "Comic Sans MS", system-ui, sans-serif;
+    --font-size-sm: 0.5rem;
+    --font-size-sm-md: 0.75rem;
+    --font-size-md: 1rem;
+    --font-size-x-md: 1.25rem;
+    --font-size-lg: 2rem;
+    --space-x-sm: 0.25rem;
+    --space-sm: 0.5rem;
+    --space-sm-md: 0.75rem;
+    --space-md: 1rem;
+    --space-lg-md: 1.75rem;
+    --space-lg: 2rem;
+    --space-x-lg: 3rem;
+    --border-size-sm: 2px;
+    --border-size: 3px;
+    --border-radius-md: 0.5rem;
+}
+
+:root[data-theme="dark"] {
+    --main-bg-color: #1e1e1e;
+    --main-text-color: #f5f5f5;
+
+    h3 {
+        background-color: #d84b6b;
+    }
+}
+
+/* Base Styles */
+body {
+    display: flex;
+    /* Size main take most of the page */
+    flex-direction: column;
+    min-height: 100vh;
+    padding: var(--space-md) 5%; /* margin + min-height > screen => padding + min-height */
+    font-family: var(--font-main);
+    color: var(--main-text-color);
+    background-color: var(--main-bg-color);
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+header, main, footer {
+    margin: var(--space-md) 0;
+}
+
+header {
+    padding: var(--space-md) 0;
+    border: var(--border-size) solid var(--main-text-color);
+    border-radius: var(--space-md);
+    position: sticky;
+    top: 1rem;
+    z-index: 100;
+    background-color: var(--main-bg-color);
+
+    nav {
+        ul {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            align-items: center;
+            gap: var(--space-sm); /* Give space between nav elements */
+            list-style: none;
+
+            li {
+                a {
+                    text-decoration: none;
+                    color: var(--main-text-color);
+                    padding: var(--space-x-sm) var(--space-sm);
+                    border-radius: var(--space-sm) var(--space-sm);
+                }
+                
+                a:hover:not(:focus) {
+                    text-decoration: underline wavy;
+                    text-decoration-thickness: 2px;
+                    text-decoration-skip-ink: none;
+                }
+
+                a:focus {
+                    background-color: gray;
+                }
+            }
+        }
+    }
+}
+
+main {
+    flex: 1;
+}
+
+fact-panel {
+    --panel-background: var(--main-bg-color, white);
+    --panel-accent: var(--main-accent-color, skyblue);
+}
+
+footer {
+    padding: var(--space-md) 0;
+    border-top: var(--border-size) solid var(--main-text-color);
+}
+
+/* Base Transitions for Theme Switching */
+*, *::before, *::after {
+    transition: background-color 0.3s ease, color 0.3s ease,
+                border-color 0.3s ease, opacity 0.3s ease;
+}
+
+/* Skip intro if users are already seen */
+.skip-intro .swap h1, .skip-intro .hello {
+    display: none !important;
+}
+
+.skip-intro .swap > section, .skip-intro .sections-group, .skip-intro .welcome {
+    animation: none !important;
+    opacity: 1 !important;
+}
+
+@media (min-width: 768px) {
+    body {
+        padding: var(--space-md) 10%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+    }
+
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+        animation: none !important;
+    }
+}
+
+@view-transition {
+    navigation: auto;
+}

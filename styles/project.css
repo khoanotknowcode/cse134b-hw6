@@ -1,0 +1,52 @@
+main {
+    display: grid;
+
+    .swap {
+        display: grid;
+
+        h1 {
+            justify-self: center;
+            align-self: center;
+            z-index: 1;
+            opacity: 1;
+            animation: fade-out 0.6s ease 1.5s forwards;
+        }
+
+        section {
+            opacity: 0;
+            animation: fade-in 0.6s ease 1.9s forwards;
+
+            article {
+                display: flex;
+                flex-direction: column;
+                gap: var(--space-sm);
+                padding: var(--space-md);
+
+                h3 {
+                    background-color: #fff176;
+                    width: fit-content;
+                }
+
+                p {
+                    line-height: 1.6rem;
+                }
+            }
+        }
+
+        h1, section {
+            grid-area: 1 / 1;
+        }
+    }
+}
+
+@keyframes fade-out {
+    to {
+        opacity: 0;
+    }
+}
+
+@keyframes fade-in {
+    to {
+        opacity: 1;
+    }
+}

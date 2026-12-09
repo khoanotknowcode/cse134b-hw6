@@ -1,0 +1,25 @@
+main {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: var(--space-md);
+
+    #toggle-compact {
+        display: block;
+        margin: var(--space-md) auto 0 auto;
+        padding: var(--space-x-sm) var(--space-sm-md);
+        font: inherit;
+        font-size: 0.875rem; /* This magic number works better than 0.75rem. */
+        color: var(--main-text-color);
+        background: transparent;
+        border: var(--border-size-sm) solid var(--main-text-color);
+        border-radius: 999px; /* Trick for pill shape */
+        cursor: pointer;
+    }
+
+    #toggle-compact[aria-pressed="true"] {
+        background-color: var(--main-text-color);
+        color: var(--main-bg-color);
+    }
+}

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Facts</title>
+    <script>
+        // Early load theme to prevent flash reload
+        try {
+            const theme = localStorage.getItem('theme');
+            if (theme) {
+                document.documentElement.setAttribute('data-theme', theme);
+            }
+        } catch (error) {}
+
+        // Skip intro animation after first view in this tab
+        try {
+            const introKey = 'introSeen:' + location.pathname;
+            if (sessionStorage.getItem(introKey)) {
+                document.documentElement.classList.add('skip-intro');
+            } else {
+                sessionStorage.setItem(introKey, '1');
+            }
+        } catch (error) {}
+    </script>
+    <link rel="icon" href="/images/logo.png">
+    <link rel="stylesheet" href="/styles/style.css">
+    <link rel="stylesheet" href="/styles/fact.css">
+    <link rel="stylesheet" href="/styles/fact-panel.css">
+    <link rel="stylesheet" href="/styles/theme-switch.css">
+    <script src="/scripts/theme.js" defer></script>
+    <script src="/scripts/fact-panel.js" defer></script>
+    <script src="/scripts/fact.js" defer></script>
+    <!-- Hide theme toggle when JS is off -->
+</head>
+<body>
+    {% include "header.liquid" %}
+    <main>
+        <!-- Hide theme toggle when JS is off -->
+        <noscript>
+            <style>
+                main noscript {
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                    gap: var(--space-md);
+                }
+
+                main h2 {
+                    font-size: var(--font-size-x-md);
+                }
+
+                li:has(> #theme) {
+                    display: none; 
+                }
+                
+                main #toggle-compact {
+                    display: none;
+                }
+            </style>
+            <h1>Heh? Where is my script? =&lpar;&lpar;</h1>
+            <h2>Enable JavaScript to load live useless facts!</h2>
+        </noscript>
+        <fact-panel id="fact"></fact-panel>
+        <button id="toggle-compact" aria-pressed="false">Compact</button>
+    </main>
+    {% include "footer.liquid" %}
+</body>
+</html>
