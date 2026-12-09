@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }}</title>
+    <script>
+        // Early load theme to prevent flash reload
+        try {
+            const theme = localStorage.getItem('theme');
+            if (theme) {
+                document.documentElement.setAttribute('data-theme', theme);
+            }
+        } catch (error) {}
+
+        // Skip intro animation after first view in this tab
+        try {
+            const introKey = 'introSeen:' + location.pathname;
+            if (sessionStorage.getItem(introKey)) {
+                document.documentElement.classList.add('skip-intro');
+            } else {
+                sessionStorage.setItem(introKey, '1');
+            }
+        } catch (error) {}
+    </script>
+    <link rel="icon" href="/images/logo.png">
+    <link rel="stylesheet" href="/styles/style.css">
+    <link rel="stylesheet" href="/styles/project.css">
+    <link rel="stylesheet" href="/styles/theme-switch.css">
+    <link rel="stylesheet" href="/styles/project-detail.css">
+    <script src="/scripts/theme.js" defer></script>
+    <!-- Hide theme toggle when JS is off -->
+    <noscript>
+        <style>
+            li:has(> #theme) { 
+                display: none; 
+            }
+        </style>
+    </noscript>
+</head>
+<body>
+    {% include "header.liquid" %}
+    <main>
+        <article>
+            <h1>{{ title }}</h1>
+            
+            <section>
+                <h2>Overview</h2>
+                <p>{{ overview }}</p>
+            </section>
+
+            <section>
+                <h2>Features</h2>
+                <ul>
+                    {% for feature in features %}
+                        <li>{{ feature }}</li>
+                    {% endfor %}
+                </ul>
+            </section>
+
+            <section>
+                <h2>Tech Used</h2>
+                <p>{{ tech }}</p>
+            </section>
+
+            <p><a href="/project/">&larr; Back to Projects</a></p>
+        </article>
+    </main>
+    {% include "footer.liquid" %}
+</body>
+</html>

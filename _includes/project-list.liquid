@@ -1,0 +1,6 @@
+{% for project in collections.projects %}
+<article>
+    <h3><a href="{{ project.url }}">{{ project.data.title }}</a></h3>
+    <p>{{ project.data.summary }}</p>
+</article>
+{% endfor %}
