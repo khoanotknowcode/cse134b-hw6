@@ -2,7 +2,7 @@
 
 ## Run Static Site Generation
 
-1. Check node version: (only node >= 18 works)
+1. Check node version. Tested with **Node v22.17.1** (npm 10.9.2); Eleventy 3 requires Node 18 or newer.
 ```bash
 node --version
 ```
@@ -12,7 +12,7 @@ node --version
 npm install
 ```
 
-3. Build:
+3. Build (output goes to the `_site/` folder):
 ```bash
 npx @11ty/eleventy
 ```
@@ -29,6 +29,25 @@ npx @11ty/eleventy --serve
 - Facts: http://localhost:8080/fact/
 
 5. More info @ [Eleventy](https://www.11ty.dev/docs/)
+
+## Rebuild Checks
+
+Deployed site: https://cse134b-hw6-khoale.netlify.app/
+
+### Part 1: Shared includes
+The shared sections are `_includes/header.liquid` (navigation) and `_includes/footer.liquid`, included in every page with `{% include %}`. Editing either one and rebuilding updates all of these pages:
+- [Home](https://cse134b-hw6-khoale.netlify.app/)
+- [About Me](https://cse134b-hw6-khoale.netlify.app/about/)
+- [Experiences](https://cse134b-hw6-khoale.netlify.app/experience/)
+- [Projects](https://cse134b-hw6-khoale.netlify.app/project/)
+- [Contact Me](https://cse134b-hw6-khoale.netlify.app/contact/)
+- [Facts](https://cse134b-hw6-khoale.netlify.app/fact/)
+
+### Part 2: Projects collection
+The collection source is the `projects/` folder: one Markdown file per project, with its content in front matter. `_includes/project-list.liquid` builds the index, and `_includes/project-detail.liquid` is the shared detail template. Adding a new `.md` file to `projects/` and rebuilding updates:
+- Index: [Projects](https://cse134b-hw6-khoale.netlify.app/project/)
+- New detail page (the third entry added): [Portfolio Website](https://cse134b-hw6-khoale.netlify.app/projects/portfolio-site/)
+- Other detail pages: [Simple Router](https://cse134b-hw6-khoale.netlify.app/projects/simple-router/), [Sliding Window TCP](https://cse134b-hw6-khoale.netlify.app/projects/sliding-window-tcp/)
 
 ## Portfolio Walkthrough
 
