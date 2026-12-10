@@ -90,12 +90,11 @@ class FactPanel extends HTMLElement {
         this.status.setAttribute('role', 'status');
 
         // Append those elements into fact-panel's DOM
-        const factPanel = document.querySelector('#fact');
-        factPanel.appendChild(header);
-        factPanel.appendChild(this.content);
-        factPanel.appendChild(this.source);
-        factPanel.appendChild(this.button);
-        factPanel.appendChild(this.status);
+        this.appendChild(header);
+        this.appendChild(this.content);
+        this.appendChild(this.source);
+        this.appendChild(this.button);
+        this.appendChild(this.status);
 
         // Load first fact
         this.loadFact();
