@@ -27,6 +27,7 @@ npx @11ty/eleventy --serve
 - Projects: http://localhost:8080/project/
 - Contact Me: http://localhost:8080/contact/
 - Facts: http://localhost:8080/fact/
+- Team Builder: http://localhost:8080/team-builder/
 
 5. More info @ [Eleventy](https://www.11ty.dev/docs/)
 
@@ -106,3 +107,24 @@ A. Static Rendering
 
 - Would you adopt, revise, or reject the suggestion? Why? What would you test before making the change?
     - I argue against this idea because the number of entries is small, so an extra `.json` file for this is overkill, and the repeated sections make it easier for the next developer to understand and to expect the consistency of the layout. However, a forgotten `layout` line would build a blank page, so I'd revisit this as the collection grows. If I adopted it, I'd rebuild and confirm all three project pages still have the layout and appear on the index.
+
+## Extra Credit
+
+### Pokémon Team Builder (SPA)
+- Deployed SPA: https://cse134b-hw6-khoale.netlify.app/team-builder/
+- Example shareable result URL: https://cse134b-hw6-khoale.netlify.app/team-builder/?team=Pikachu,Bulbasaur,Pikachu
+
+Visitors pick up to 6 Pokémon and the app checks the team for duplicates. The page has two views, the builder (form) and the result, and JavaScript switches between them without reloading the page.
+
+Files: `team-builder.html`, `scripts/team-builder.js`, `styles/team-builder.css`, `data/pokemon.json` (the Pokémon list, loaded with `fetch()`).
+
+- **Submit handler:** `form.addEventListener('submit', ...)` in [scripts/team-builder.js](scripts/team-builder.js#L142-L180). It calls `event.preventDefault()`, reads the selected Pokémon, checks the app-specific rules (1–6 Pokémon, names from the list), shows "Checking your team...", and disables the button while the request is in flight.
+- **What I pass to `fetch()`:** [scripts/team-builder.js](scripts/team-builder.js#L157-L161)
+    - Method: `'POST'`
+    - Headers: `{ 'Content-Type': 'application/json' }`
+    - Body: `JSON.stringify({ inputs: { team } })`, for example `{"inputs":{"team":["Pikachu","Bulbasaur","Pikachu"]}}`
+- **Checking the response:** if `response.ok` is false, the `error` message from the JSON is shown in the status area and the button is re-enabled so the visitor can retry. Network failures are caught the same way.
+- **Code that updates the result:** on success, the handler takes `data.inputs.team` from the endpoint's response, pushes a shareable `?team=...` URL with `history.pushState`, and calls `showResult()` ([scripts/team-builder.js](scripts/team-builder.js#L56-L77)). `showResult()` hides the builder, lists each Pokémon, and uses `findDuplicates()` to report repeated picks.
+- **Shareable URL, refresh, Back/Forward:** `render()` ([scripts/team-builder.js](scripts/team-builder.js#L122-L139)) reads `?team=` from the URL and shows the matching view. It runs on page load and on every `popstate`, so a pasted or refreshed result URL rebuilds the result from the URL without sending the POST again, and Back/Forward switch between the builder and the result. Going Back to the builder restores the previous picks.
+
+**What would happen if I removed `preventDefault()`:** the browser would do a normal form submission. My form has no `action` or `method`, so it would do a GET to the same page with the picks in the query string (`?slot=Pikachu&slot=Bulbasaur...`) and do a full page reload. The page reload would interrupt my `fetch()` before it finishes, so the POST would never complete, the result view would never show, and the reloaded page would show the empty builder with the visitor's picks lost.

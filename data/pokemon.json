@@ -1,0 +1,17 @@
+[
+    { "name": "Bulbasaur", "type": "Grass" },
+    { "name": "Charmander", "type": "Fire" },
+    { "name": "Squirtle", "type": "Water" },
+    { "name": "Pikachu", "type": "Electric" },
+    { "name": "Jigglypuff", "type": "Normal" },
+    { "name": "Meowth", "type": "Normal" },
+    { "name": "Psyduck", "type": "Water" },
+    { "name": "Machop", "type": "Fighting" },
+    { "name": "Geodude", "type": "Rock" },
+    { "name": "Gastly", "type": "Ghost" },
+    { "name": "Onix", "type": "Rock" },
+    { "name": "Eevee", "type": "Normal" },
+    { "name": "Snorlax", "type": "Normal" },
+    { "name": "Dratini", "type": "Dragon" },
+    { "name": "Mewtwo", "type": "Psychic" }
+]

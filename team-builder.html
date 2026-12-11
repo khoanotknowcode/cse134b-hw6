@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Team Builder</title>
+    <script>
+        // Early load theme to prevent flash reload
+        try {
+            const theme = localStorage.getItem('theme');
+            if (theme) {
+                document.documentElement.setAttribute('data-theme', theme);
+            }
+        } catch (error) {}
+    </script>
+    <link rel="icon" href="/images/logo.png">
+    <link rel="stylesheet" href="/styles/style.css">
+    <link rel="stylesheet" href="/styles/team-builder.css">
+    <link rel="stylesheet" href="/styles/theme-switch.css">
+    <script src="/scripts/theme.js" defer></script>
+    <script src="/scripts/team-builder.js" defer></script>
+</head>
+<body>
+    {% include "header.liquid" %}
+    <main>
+        <noscript>
+            <style>
+                li:has(> #theme) {
+                    display: none;
+                }
+            </style>
+            <h1>Enable JavaScript to use the Team Builder.</h1>
+        </noscript>
+
+        <!-- View 1: Builder (form) -->
+        <section id="builder-view" aria-labelledby="builder-heading">
+            <h1 id="builder-heading">Pokémon Team Builder</h1>
+            <p>Pick up to 6 Pokémon. We'll check your team for duplicates.</p>
+
+            <form id="team-form">
+                <fieldset>
+                    <legend>Your team</legend>
+
+                    <label for="slot-1">Slot 1</label>
+                    <select id="slot-1" name="slot">
+                        <option value="">(empty)</option>
+                    </select>
+
+                    <label for="slot-2">Slot 2</label>
+                    <select id="slot-2" name="slot">
+                        <option value="">(empty)</option>
+                    </select>
+
+                    <label for="slot-3">Slot 3</label>
+                    <select id="slot-3" name="slot">
+                        <option value="">(empty)</option>
+                    </select>
+
+                    <label for="slot-4">Slot 4</label>
+                    <select id="slot-4" name="slot">
+                        <option value="">(empty)</option>
+                    </select>
+
+                    <label for="slot-5">Slot 5</label>
+                    <select id="slot-5" name="slot">
+                        <option value="">(empty)</option>
+                    </select>
+
+                    <label for="slot-6">Slot 6</label>
+                    <select id="slot-6" name="slot">
+                        <option value="">(empty)</option>
+                    </select>
+                </fieldset>
+
+                <button type="submit" id="submit-button">Check</button>
+            </form>
+
+            <p id="status" role="status" aria-live="polite"></p>
+        </section>
+
+        <!-- View 2: Result -->
+        <section id="result-view" aria-labelledby="result-heading" hidden>
+            <h1 id="result-heading">Your Team</h1>
+
+            <ol id="team-list"></ol>
+
+            <p id="result-message"></p>
+
+            <button type="button" id="edit-button">Edit</button>
+        </section>
+    </main>
+    {% include "footer.liquid" %}
+</body>
+</html>
